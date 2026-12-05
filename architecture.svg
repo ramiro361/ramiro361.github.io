@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1a16"/></marker>
+  </defs>
+  <rect width="1400" height="760" fill="#ffffff"/>
+  <text x="40" y="54" font-size="30" font-weight="700" fill="#1d1a16">WindFrame Uploader — architecture</text>
+  <text x="40" y="86" font-size="18" fill="#6b6359">Internal command-line tool. One operator (the channel owner), one channel (Wind Frame).</text>
+
+  <!-- local machine -->
+  <rect x="40" y="120" width="640" height="590" rx="18" fill="#fbf7ef" stroke="#c9bfae" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="64" y="156" font-size="20" font-weight="700" fill="#1d1a16">Owner's computer (macOS)</text>
+
+  <rect x="80" y="190" width="250" height="120" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="100" y="228" font-size="19" font-weight="700">Finished video</text>
+  <text x="100" y="256" font-size="16" fill="#3b352e">.mp4 rendered by the owner</text>
+  <text x="100" y="280" font-size="16" fill="#3b352e">+ thumbnail, captions (.srt)</text>
+
+  <rect x="80" y="340" width="250" height="110" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="100" y="378" font-size="19" font-weight="700">Post texts</text>
+  <text x="100" y="406" font-size="16" fill="#3b352e">title, description, tags</text>
+  <text x="100" y="430" font-size="16" fill="#3b352e">(post_text.md)</text>
+
+  <rect x="400" y="250" width="250" height="170" rx="12" fill="#fff1e8" stroke="#c2410c" stroke-width="3"/>
+  <text x="420" y="290" font-size="20" font-weight="700" fill="#9a3412">WindFrame Uploader</text>
+  <text x="420" y="318" font-size="16" fill="#3b352e">Python CLI (postar-youtube)</text>
+  <text x="420" y="344" font-size="16" fill="#3b352e">google-api-python-client</text>
+  <text x="420" y="370" font-size="16" fill="#3b352e">google-auth-oauthlib</text>
+  <text x="420" y="396" font-size="16" fill="#3b352e">asks the owner to confirm</text>
+
+  <rect x="400" y="510" width="250" height="150" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="420" y="548" font-size="19" font-weight="700">Local files (private)</text>
+  <text x="420" y="576" font-size="16" fill="#3b352e">client_secret.json</text>
+  <text x="420" y="600" font-size="16" fill="#3b352e">token.json (OAuth, mode 600)</text>
+  <text x="420" y="624" font-size="16" fill="#3b352e">upload log (video ID, link)</text>
+
+  <rect x="80" y="510" width="250" height="150" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="100" y="548" font-size="19" font-weight="700">Owner</text>
+  <text x="100" y="576" font-size="16" fill="#3b352e">runs one command per video</text>
+  <text x="100" y="600" font-size="16" fill="#3b352e">confirms before upload</text>
+  <text x="100" y="624" font-size="16" fill="#3b352e">signs in with Google</text>
+
+  <line x1="330" y1="270" x2="396" y2="300" stroke="#1d1a16" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="330" y1="395" x2="396" y2="370" stroke="#1d1a16" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="330" y1="560" x2="396" y2="410" stroke="#1d1a16" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="525" y1="424" x2="525" y2="506" stroke="#1d1a16" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="535" y="472" font-size="15" fill="#6b6359">read / save token</text>
+
+  <!-- Google -->
+  <rect x="760" y="120" width="600" height="590" rx="18" fill="#f3f6fb" stroke="#aebbd0" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="784" y="156" font-size="20" font-weight="700" fill="#1d1a16">Google (over HTTPS)</text>
+
+  <rect x="800" y="190" width="520" height="130" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="822" y="228" font-size="19" font-weight="700">Google OAuth 2.0 (installed-app flow)</text>
+  <text x="822" y="256" font-size="16" fill="#3b352e">consent screen in the owner's browser, loopback redirect</text>
+  <text x="822" y="280" font-size="16" fill="#3b352e">scopes: youtube.upload, youtube.force-ssl</text>
+  <text x="822" y="304" font-size="16" fill="#3b352e">returns access + refresh token</text>
+
+  <rect x="800" y="360" width="520" height="170" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="822" y="398" font-size="19" font-weight="700">YouTube Data API v3</text>
+  <text x="822" y="426" font-size="16" fill="#3b352e">videos.insert (resumable upload, privacy / publishAt)</text>
+  <text x="822" y="450" font-size="16" fill="#3b352e">thumbnails.set (optional)</text>
+  <text x="822" y="474" font-size="16" fill="#3b352e">captions.insert (optional)</text>
+  <text x="822" y="498" font-size="16" fill="#3b352e">videos.list (read back the new video's status)</text>
+
+  <rect x="800" y="570" width="520" height="100" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+  <text x="822" y="608" font-size="19" font-weight="700">Wind Frame YouTube channel</text>
+  <text x="822" y="636" font-size="16" fill="#3b352e">the owner's own channel — the only channel the tool acts on</text>
+
+  <line x1="654" y1="290" x2="796" y2="255" stroke="#1d1a16" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="664" y="250" font-size="15" fill="#6b6359">sign-in</text>
+  <line x1="654" y1="370" x2="796" y2="440" stroke="#1d1a16" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="664" y="430" font-size="15" fill="#6b6359">API calls</text>
+  <line x1="1060" y1="532" x2="1060" y2="566" stroke="#1d1a16" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <text x="40" y="742" font-size="15" fill="#6b6359">No server, database or web interface. No data about other users is accessed, stored or shared.</text>
+</svg>

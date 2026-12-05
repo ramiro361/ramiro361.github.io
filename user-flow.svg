@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d1a16"/></marker>
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+  <text x="40" y="54" font-size="30" font-weight="700" fill="#1d1a16">WindFrame Uploader — user flow (publishing one video)</text>
+  <text x="40" y="86" font-size="18" fill="#6b6359">The only user is the channel owner. Every upload is started and confirmed by them.</text>
+
+  <g font-size="17" fill="#3b352e">
+    <!-- column 1 -->
+    <rect x="60" y="130" width="560" height="96" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="84" y="168" font-weight="700" fill="#1d1a16" font-size="19">1. Owner approves the finished video</text>
+    <text x="84" y="198">final .mp4 and its title / description are ready</text>
+
+    <rect x="60" y="270" width="560" height="110" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="84" y="308" font-weight="700" fill="#1d1a16" font-size="19">2. Owner runs one command</text>
+    <text x="84" y="338">postar-youtube video.mp4 --textos post_text.md</text>
+    <text x="84" y="362">--agendar "2026-12-06 13:00"  (or --publicar / private)</text>
+
+    <rect x="60" y="424" width="560" height="110" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="84" y="462" font-weight="700" fill="#1d1a16" font-size="19">3. Tool shows a summary</text>
+    <text x="84" y="492">file, title, description, tags, visibility / schedule</text>
+    <text x="84" y="516">checks length limits; refuses a file already uploaded</text>
+
+    <polygon points="340,580 600,650 340,720 80,650" fill="#fff1e8" stroke="#c2410c" stroke-width="3"/>
+    <text x="340" y="645" text-anchor="middle" font-weight="700" fill="#9a3412" font-size="19">4. "Upload to YouTube?"</text>
+    <text x="340" y="672" text-anchor="middle">owner answers y / n</text>
+
+    <rect x="60" y="770" width="560" height="80" rx="12" fill="#f4f1ec" stroke="#8a8073" stroke-width="2"/>
+    <text x="84" y="806" font-weight="700" fill="#1d1a16" font-size="19">No → cancelled</text>
+    <text x="84" y="832">nothing is sent to Google</text>
+
+    <!-- column 2 -->
+    <rect x="780" y="130" width="560" height="140" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="804" y="168" font-weight="700" fill="#1d1a16" font-size="19">5. Sign-in (first run or expired token)</text>
+    <text x="804" y="198">browser opens Google's consent screen</text>
+    <text x="804" y="222">owner picks the Wind Frame channel and approves</text>
+    <text x="804" y="246">token saved locally (owner-only file)</text>
+
+    <rect x="780" y="314" width="560" height="110" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="804" y="352" font-weight="700" fill="#1d1a16" font-size="19">6. Resumable upload</text>
+    <text x="804" y="382">videos.insert with progress and safe retries</text>
+    <text x="804" y="406">then optional thumbnails.set / captions.insert</text>
+
+    <rect x="780" y="468" width="560" height="110" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="804" y="506" font-weight="700" fill="#1d1a16" font-size="19">7. Confirm</text>
+    <text x="804" y="536">videos.list reads back privacy status / publishAt</text>
+    <text x="804" y="560">warns if the result differs from the request</text>
+
+    <rect x="780" y="622" width="560" height="110" rx="12" fill="#fff" stroke="#1d1a16" stroke-width="2"/>
+    <text x="804" y="660" font-weight="700" fill="#1d1a16" font-size="19">8. Done</text>
+    <text x="804" y="690">link to the video and to YouTube Studio is printed</text>
+    <text x="804" y="714">upload recorded in a local log</text>
+
+    <rect x="780" y="776" width="560" height="74" rx="12" fill="#f4f1ec" stroke="#8a8073" stroke-width="2"/>
+    <text x="804" y="810" font-weight="700" fill="#1d1a16" font-size="19">Revoke any time</text>
+    <text x="804" y="834">Google Account → Security → Third-party access</text>
+  </g>
+
+  <g stroke="#1d1a16" stroke-width="2.5" fill="none">
+    <line x1="340" y1="226" x2="340" y2="266" marker-end="url(#a)"/>
+    <line x1="340" y1="380" x2="340" y2="420" marker-end="url(#a)"/>
+    <line x1="340" y1="534" x2="340" y2="576" marker-end="url(#a)"/>
+    <line x1="340" y1="720" x2="340" y2="766" marker-end="url(#a)"/>
+    <path d="M600,650 L690,650 L690,200 L776,200" marker-end="url(#a)"/>
+    <line x1="1060" y1="270" x2="1060" y2="310" marker-end="url(#a)"/>
+    <line x1="1060" y1="424" x2="1060" y2="464" marker-end="url(#a)"/>
+    <line x1="1060" y1="578" x2="1060" y2="618" marker-end="url(#a)"/>
+  </g>
+  <text x="612" y="636" font-size="16" fill="#9a3412" font-weight="700">Yes</text>
+  <text x="352" y="750" font-size="16" fill="#6b6359" font-weight="700">No</text>
+</svg>
